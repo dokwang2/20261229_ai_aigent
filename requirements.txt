@@ -1,0 +1,26 @@
+# ============================================
+# ai_web 설치 안내 (2026-12-29 기준)
+# ============================================
+# 이 프로젝트는 Node.js로 만들어져 있고, 파이썬 패키지는 아직 없습니다.
+# Node.js 패키지는 각 폴더의 package.json 으로 관리하며, npm 으로 설치합니다.
+# (pip install -r requirements.txt 로는 아래 패키지가 설치되지 않습니다)
+#
+# [필요한 프로그램]
+#   Node.js 20.19 이상 20.x, 또는 22.12 이상
+#
+# [1] 메일 수집, 노션 기록 도구
+#   폴더: ai_agent/system/tools
+#   설치: npm ci
+#   패키지: imapflow, mailparser
+#
+# [2] React 강의 템플릿
+#   폴더: lecture1/_template_settings
+#   설치: npm ci
+#   패키지: react, react-dom, react-router-dom, @mui/material, @mui/icons-material,
+#           @emotion/react, @emotion/styled, @fontsource/roboto
+#   개발용: vite, @vitejs/plugin-react, oxlint, @types/react, @types/react-dom
+#
+# ============================================
+# 파이썬 패키지 (사용하게 되면 이 아래에 한 줄씩 추가)
+# 예: 패키지이름==버전
+# ============================================
