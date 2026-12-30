@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>데일리 노트북 SNS 광고 (1080x1080)</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* neon_design.md 토큰 (Soft Tech 테마) */
+:root{--bg:#060605;--surface-1:#111111;--surface-2:#202020;--line:#3B3A3A;--neon:#CAFE01;--on-neon:#0A0A0A;--text:#FBFBFB;--text-sub:#B4B4B4;
+  --font-title:"Black Han Sans",sans-serif;--font-body:"Pretendard","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg)}
+.ad{position:relative;width:1080px;height:1080px;overflow:hidden;color:var(--text);font-family:var(--font-body);word-break:keep-all;
+  background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px) 0 -1px/90px 90px,linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) -1px 0/90px 90px,var(--bg)}
+.ad>*{position:absolute}
+.tag{left:60px;top:56px;display:flex;align-items:center;gap:12px;height:54px;padding:0 24px;border:1.5px solid var(--neon);border-radius:999px;font-size:25px;font-weight:700}
+.tag svg{width:20px;fill:var(--neon)}
+h1{left:60px;top:136px;font:400 106px/1.1 var(--font-title);letter-spacing:-.02em;z-index:2}
+h1 span{display:block;white-space:nowrap}
+h1 em{font-style:normal;color:var(--neon)}
+.sub{left:62px;top:520px;font-size:30px;line-height:1.5;font-weight:500;color:var(--text);z-index:2}
+.glow{left:470px;top:250px;width:680px;height:480px;background:radial-gradient(closest-side,rgba(202,254,1,.42),rgba(202,254,1,.12) 60%,transparent)}
+.lap{left:0;top:0;width:1080px;height:1080px}
+.cards{left:60px;right:60px;top:726px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;list-style:none;z-index:2}
+.card{height:202px;padding:20px 18px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#202020,#111111)}
+.card h2{display:flex;align-items:center;gap:9px;font-size:26px;line-height:1.3;font-weight:700;white-space:nowrap;letter-spacing:-.03em}
+.card svg{flex:none;width:32px;fill:none;stroke:var(--neon);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card p{margin-top:10px;font-size:23.5px;line-height:1.46;text-wrap:balance;color:var(--text-sub);letter-spacing:-.02em}
+.cta{left:60px;right:60px;top:954px;height:78px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--neon);color:var(--on-neon);
+  font-size:33px;font-weight:700;letter-spacing:-.02em;box-shadow:0 0 30px rgba(202,254,1,.4)}
+</style>
+</head>
+<body>
+<main class="ad">
+  <div class="glow"></div>
+  <svg class="lap" viewBox="0 0 1080 1080" role="img" aria-label="화면에 디자인 작업물이 떠 있는 은색 노트북">
+    <defs>
+      <clipPath id="cut"><path d="M536 163.500 L1024 190.500 Q1040 192 1037.500 208 L980 604 Q979 612 972 619 L818 780 Q808 792 790 789.500 L436 706 L236 655 Q225 651 226.500 641 Q228 636 236 632 L467 520 L470.500 503 L518.500 180 Q521 163 536 163.500Z"/></clipPath>
+      <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset=".62" stop-color="#060605" stop-opacity="0"/><stop offset="1" stop-color="#060605" stop-opacity=".5"/></linearGradient>
+      <filter id="b" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs>
+    <!-- 궤도 선: 노트북 뒤쪽 -->
+    <path d="M760 300 C820 236 940 226 1090 292" fill="none" stroke="#CAFE01" stroke-width="2.500"/>
+    <circle cx="891" cy="247" r="7" fill="#CAFE01"/>
+    <ellipse cx="790" cy="690" rx="235" ry="17" fill="#CAFE01" opacity=".38" filter="url(#b)"/>
+    <g transform="translate(296 152) scale(.7)">
+      <g clip-path="url(#cut)"><image href="lap.png" width="1152" height="864"/><rect x="220" y="160" width="830" height="640" fill="url(#sh)"/></g>
+      <path d="M470.500 503 L518.500 180 Q521 163 536 163.500 L1024 190.500 Q1040 192 1037.500 208 L980 604" fill="none" stroke="#CAFE01" stroke-width="2.500" opacity=".9"/>
+    </g>
+    <!-- 십자선 장식 -->
+    <g stroke="#CAFE01" stroke-width="2"><path d="M1000 68v28M986 82h28"/></g>
+  </svg>
+  <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0q1.500 10.500 12 12-10.500 1.500-12 12-1.500-10.500-12-12 10.500-1.500 12-12z"/></svg>카페든 집이든, 나만의 작업실 완성</p>
+  <h1><span>켜는 순간 <em>몰입 시작</em>,</span><span>가볍고 선명한</span><span>데일리 노트북</span></h1>
+  <p class="sub">슬림한 바디에 담은<br>하루 종일 넉넉한<br>퍼포먼스</p>
+  <ul class="cards">
+    <li class="card"><h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 4C14 4 7 11 6 25M27 4c1 12-6 18-19 17M4 29l12-14"/></svg>가벼운 휴대성</h2><p>한 손에 쏙 들어오는 슬림 디자인으로 <span style="white-space:nowrap">외출·카페</span> 작업도 부담 없이</p></li>
+    <li class="card"><h2><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4.500"/></svg>눈이 편한 대화면</h2><p>얇은 베젤과 선명한 색감으로 디자인·문서 작업까지 쾌적하게</p></li>
+    <li class="card"><h2><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="9" width="25" height="15" rx="3"/><path d="M30 14v5M7 14v5M12 14v5M17 14v5M22 14v5"/></svg>하루 종일 가는 배터리</h2><p>충전기 걱정 없이 오전부터 퇴근 시간까지 한 번에 연결</p></li>
+  </ul>
+  <p class="cta">지금 스펙·혜택 확인하기 →</p>
+</main>
+</body>
+</html>

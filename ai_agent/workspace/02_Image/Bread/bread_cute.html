@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>몽글베이커리 | 오늘도 수고했어! 몽글몽글 힐링 충전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* cute_design.md 토큰 */
+:root{
+  --bg:#F8F1DF; --surface:#FFFBF4; --primary:#CF4538; --primary-strong:#B5372B; --on-primary:#FFFFFF;
+  --text:#3A1F1A; --text-sub:#7A5A50; --pink:#FDB5C0; --butter:#FED87E; --sky:#ABCBD8;
+  --font-title:"Jua",sans-serif; --font-body:"Pretendard","Noto Sans KR",sans-serif; --font-hand:"Gaegu",cursive;
+  --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:40px; --space-7:64px;
+  --radius-lg:32px; --radius-full:999px; --ease-bounce:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font-body);word-break:keep-all;overflow-x:hidden}
+.page{max-width:1440px;margin:auto}
+svg{display:block}
+
+/* 첫 화면 */
+.hero{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:var(--space-6);padding:72px var(--space-7) var(--space-7)}
+.tag{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:0 20px;border-radius:var(--radius-full);background:var(--pink);font-weight:700;font-size:17px}
+.tag svg{width:18px;fill:var(--primary)}
+h1{margin:var(--space-5) 0;font:400 84px/1.14 var(--font-title);letter-spacing:-.02em;color:var(--primary)}
+h1 span{display:block;white-space:nowrap}
+h1 em{font:700 1.18em/.9 var(--font-hand);letter-spacing:-.15em;margin:0 .1em 0 -.06em;color:var(--text)}
+.wave{width:168px;height:14px;fill:none;stroke:var(--primary);stroke-width:4;stroke-linecap:round}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:var(--space-5);font-size:21px;color:var(--text-sub)}
+.sub i{width:2px;height:18px;background:var(--primary)}
+.sub b{font:400 24px/1.3 var(--font-title);color:var(--primary-strong)}
+
+.visual{position:relative}
+.blob{position:absolute;inset:-26px -22px -24px -26px;background:var(--butter);border-radius:46% 54% 42% 58%/56% 44% 56% 44%}
+.photo{position:relative;overflow:hidden;aspect-ratio:1.16;border-radius:44% 56% 38% 62%/54% 42% 58% 46%}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:96% 50%;transform:scale(1.16);transform-origin:72% 88%;
+  filter:brightness(1.24) saturate(1.18) sepia(.14)}
+.deco{position:absolute}
+.flower{width:104px;right:-16px;top:-22px;fill:var(--primary)}
+.smile{width:112px;left:-24px;bottom:4px;transform:rotate(-10deg)}
+
+/* 구름 테두리 구획 */
+.points{position:relative;margin-top:26px;padding:60px var(--space-7) 68px;background:var(--pink)}
+.points::before{content:"";position:absolute;left:0;right:0;top:-23px;height:24px;
+  background:radial-gradient(circle at 30px 30px,var(--pink) 29.5px,transparent 30px) 50% 0/60px 24px repeat-x}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5);padding:0;list-style:none}
+.card{padding:32px;border-radius:var(--radius-lg);background:var(--surface)}
+.icon{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;transition:transform .3s var(--ease-bounce)}
+.icon svg{width:50px}
+.card:hover .icon{transform:rotate(-6deg) scale(1.05)}
+.card h2{margin:20px 0 var(--space-2);font:400 27px/1.3 var(--font-title);color:var(--primary-strong)}
+.card h2,.card p{text-wrap:balance}
+.card p{font-size:17px}
+.nb{white-space:nowrap}
+.cta{text-align:center;margin-top:var(--space-6)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:68px;padding:0 44px;border-radius:var(--radius-full);
+  background:var(--primary);color:var(--on-primary);font:400 25px/1.3 var(--font-title);text-decoration:none;transition:transform .2s var(--ease-bounce),background .2s}
+.button:hover{background:var(--primary-strong);transform:scale(1.03)}
+.button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+
+@media (max-width:1240px){h1{font-size:6.1vw}}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:52px;padding:36px 20px 52px}
+  h1{font-size:clamp(34px,11.4vw,76px);margin:18px 0 16px}
+  .tag{font-size:15px;min-height:40px;padding:0 16px}
+  .sub{font-size:17px;margin-top:18px}.sub b{font-size:20px}
+  .blob{inset:-14px -8px -14px -10px}
+  .flower{width:68px;right:-4px;top:-22px}.smile{width:78px;left:-6px;bottom:-14px}
+  .points{padding:40px 16px 52px}
+  .cards{grid-template-columns:1fr;gap:12px}
+  .card{display:grid;grid-template-columns:64px 1fr;column-gap:16px;padding:20px;border-radius:24px}
+  .icon{width:64px;height:64px;grid-row:span 2}.icon svg{width:38px}
+  .card h2{margin:0 0 4px;font-size:21px}.card p{font-size:16px}
+  .cta{margin-top:28px}.button{width:100%;min-height:60px;padding:0 20px;font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div>
+      <p class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3 15 3 8.600A4.900 4.900 0 0 1 12 6a4.900 4.900 0 0 1 9 2.600C21 15 12 21 12 21z"/></svg>지친 하루 끝, 나를 위한 선물</p>
+      <h1><span>오늘도 수고했어!</span> <span><em>몽글몽글</em> 힐링 충전</span></h1>
+      <svg class="wave" viewBox="0 0 168 14" aria-hidden="true"><path d="M3 7q10-9 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0"/></svg>
+      <p class="sub">입안 가득 사르르 녹는 달콤함 <i aria-hidden="true"></i> <b>몽글베이커리</b></p>
+    </div>
+    <div class="visual">
+      <div class="blob"></div>
+      <div class="photo"><img src="bread.jpg" alt="주방 대리석 조리대 위에 놓인 크루아상과 크림을 채운 밀푀유"></div>
+      <svg class="deco flower" viewBox="0 0 100 100" aria-hidden="true"><g><ellipse cx="50" cy="22" rx="13" ry="21"/><ellipse cx="50" cy="22" rx="13" ry="21" transform="rotate(60 50 50)"/><ellipse cx="50" cy="22" rx="13" ry="21" transform="rotate(120 50 50)"/><ellipse cx="50" cy="22" rx="13" ry="21" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="13" ry="21" transform="rotate(240 50 50)"/><ellipse cx="50" cy="22" rx="13" ry="21" transform="rotate(300 50 50)"/></g><circle cx="50" cy="50" r="11" fill="#FED87E"/></svg>
+      <svg class="deco smile" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#FDB5C0"/><g fill="none" stroke="#3A1F1A" stroke-width="4.500" stroke-linecap="round"><path d="M29 44q6-8 12 0M59 44q6-8 12 0M32 58q18 20 36 0"/></g></svg>
+    </div>
+  </section>
+
+  <section class="points" aria-label="몽글베이커리 디저트의 특징">
+    <ul class="cards">
+      <li class="card">
+        <div class="icon" style="background:var(--butter)"><svg viewBox="0 0 50 50" aria-hidden="true" stroke="#3A1F1A" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M6 21L36 10q8 3 8 11z" fill="#FFFBF4"/><path d="M6 21h38v21H6z" fill="#FED87E"/><path d="M6 28h38v7H6z" fill="#FFFBF4"/><circle cx="31" cy="9" r="4.500" fill="#CF4538"/></svg></div>
+        <h2>부드러운 크림 밸런스</h2><p>느끼함 없이 산뜻하게 녹아드는 동물성 생크림 레이어</p>
+      </li>
+      <li class="card">
+        <div class="icon" style="background:var(--pink)"><svg viewBox="0 0 50 50" aria-hidden="true" stroke="#3A1F1A" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M12 29h26l-4 16H16z" fill="#FED87E"/><path d="M20 30l1 14M30 30l-1 14" fill="none"/><path d="M9 29c-3-5 1-9 5-9 0-5 5-8 11-8s11 3 11 8c4 0 8 4 5 9z" fill="#FFFBF4"/><path d="M25 14c-5-3-6-7-4-9 2-1 6-1 8 0 2 2 1 6-4 9z" fill="#CF4538"/></svg></div>
+        <h2>기분 전환 비주얼</h2><p>보는 순간 미소가 지어지는 <span class="nb">딸기·파스텔</span> 톤 1인 컵케이크</p>
+      </li>
+      <li class="card">
+        <div class="icon" style="background:var(--sky)"><svg viewBox="0 0 50 50" aria-hidden="true" stroke="#3A1F1A" stroke-width="2.500" stroke-linejoin="round" stroke-linecap="round"><path d="M8 20h34v23H8z" fill="#FFFBF4"/><path d="M5 13h40v8H5z" fill="#FDB5C0"/><path d="M25 13v30" fill="none" stroke="#CF4538" stroke-width="4"/><path d="M25 13c-9 0-11-9-5-9 4 0 5 5 5 9 0-4 1-9 5-9 6 0 4 9-5 9z" fill="#CF4538"/></svg></div>
+        <h2>퇴근길 딱 좋은 사이즈</h2><p>혼자서도 부담 없이 즐기는 나만의 작은 디저트</p>
+      </li>
+    </ul>
+    <!-- 실제 매장·주문 페이지 주소로 href를 바꿔 주세요 -->
+    <p class="cta"><a class="button" href="#">지금 힐링하러 가기 <span aria-hidden="true">→</span></a></p>
+  </section>
+</main>
+</body>
+</html>
